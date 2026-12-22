@@ -23,7 +23,15 @@
     <source path="obs://openSUSE:Tumbleweed/standard"/>
   </repository>
 
+  <packages type="bootstrap">
+    <package name="filesystem"/>
+    <package name="glibc-locale-base"/>
+    <package name="zypper"/>
+    <package name="openSUSE-release"/>
+  </packages>
+
   <packages type="image">
+    <package name="kernel-default"/>
     <package name="xorg-x11-server"/>
     <package name="xinit"/>
     <package name="openbox"/>
