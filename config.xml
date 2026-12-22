@@ -3,7 +3,7 @@
   <description type="system">
     <author>wslinux</author>
     <contact>noreply@example.invalid</contact>
-    <specification>xfc os — openSUSE Tumbleweed with custom xfc-shell in English</specification>
+    <specification>xfc os — openSUSE Tumbleweed with custom xfc-shell and laptop drivers in English</specification>
   </description>
 
   <preferences>
@@ -35,15 +35,25 @@
 
   <packages type="image">
     <package name="kernel-default"/>
+    <package name="kernel-firmware"/>
+    <package name="Mesa"/>
+    <package name="Mesa-dri"/>
     <package name="iproute2"/>
     <package name="iputils"/>
     <package name="xorg-x11-server"/>
     <package name="xinit"/>
+    <package name="xauth"/>
+    <package name="xf86-input-libinput"/>
+    <package name="xf86-video-intel"/>
+    <package name="xf86-video-amdgpu"/>
+    <package name="xf86-video-vesa"/>
+    <package name="xf86-video-fbdev"/>
     <package name="openbox"/>
     <package name="feh"/>
     <package name="python3"/>
     <package name="python3-gobject"/>
     <package name="gtk3"/>
+    <package name="typelib-1_0-Gtk-3_0"/>
     <package name="NetworkManager"/>
     <package name="polkit"/>
     <package name="sudo"/>
