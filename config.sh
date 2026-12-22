@@ -107,6 +107,9 @@ def calc(expr):
         return "Error"
 
 def open_app(name):
+    if name == "Install":
+        subprocess.Popen(["sudo", "-E", "calamares"])
+        return
     win = Gtk.Window(title=name)
     win.get_style_context().add_class("app")
     win.set_default_size(520, 340)
@@ -192,7 +195,7 @@ def start_desktop():
     dock = Gtk.Window(decorated=False)
     dock.get_style_context().add_class("dock")
     dbox = Gtk.Box(spacing=8, border_width=8)
-    for app in ("Finder", "Notes", "Calculator", "Terminal", "Settings"):
+    for app in ("Finder", "Notes", "Calculator", "Terminal", "Install", "Settings"):
         b = Gtk.Button(label=app)
         b.get_style_context().add_class("dock-btn")
         b.connect("clicked", lambda _, a=app: open_app(a))
