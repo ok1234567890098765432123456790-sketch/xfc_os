@@ -24,7 +24,7 @@ jobs:
         run: |
           chmod +x config.sh
           zypper --non-interactive refresh
-          zypper --non-interactive install python3-kiwi xorriso squashfs binutils dosfstools
+          zypper --non-interactive install python3-kiwi xorriso squashfs binutils dosfstools e2fsprogs
 
       - name: Build xfc os ISO
         run: |
