@@ -24,11 +24,15 @@ jobs:
         run: |
           chmod +x config.sh
           zypper --non-interactive refresh
-          zypper --non-interactive install python3-kiwi xorriso squashfs
+          zypper --non-interactive install python3-kiwi xorriso squashfs binutils dosfstools
 
       - name: Build xfc os ISO
         run: |
-          kiwi-ng --type iso system build --description . --target-dir out
+          kiwi-ng --debug --type iso system build --description . --target-dir out || {
+            echo "=== image-root.log ==="
+            tail -n 80 out/build/image-root.log || true
+            exit 1
+          }
 
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v4
