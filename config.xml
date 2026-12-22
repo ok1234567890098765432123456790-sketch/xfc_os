@@ -35,6 +35,8 @@
 
   <packages type="image">
     <package name="kernel-default"/>
+    <package name="iproute2"/>
+    <package name="iputils"/>
     <package name="xorg-x11-server"/>
     <package name="xinit"/>
     <package name="openbox"/>
