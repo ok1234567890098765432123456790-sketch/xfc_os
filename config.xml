@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<image schemaversion="7.4" name="xfc-os">
+  <description type="system">
+    <author>wslinux</author>
+    <contact>noreply@example.invalid</contact>
+    <specification>xfc os — openSUSE Tumbleweed with custom xfc-shell in English</specification>
+  </description>
+
+  <preferences>
+    <type image="iso" primary="true" flags="overlay" hybridpersistent="true" firmware="uefi"/>
+    <version>1.0.0</version>
+    <packagemanager>zypper</packagemanager>
+    <locale>en_US</locale>
+    <keytable>us</keytable>
+    <timezone>UTC</timezone>
+  </preferences>
+
+  <users>
+    <user name="live" password="live" pwdformat="plain" home="/home/live" shell="/bin/bash" groups="wheel,video,audio"/>
+  </users>
+
+  <repository type="rpm-md" alias="oss">
+    <source path="obs://openSUSE:Tumbleweed/standard"/>
+  </repository>
+
+  <packages type="image">
+    <package name="xorg-x11-server"/>
+    <package name="xinit"/>
+    <package name="openbox"/>
+    <package name="feh"/>
+    <package name="python3"/>
+    <package name="python3-gobject"/>
+    <package name="gtk3"/>
+    <package name="NetworkManager"/>
+    <package name="polkit"/>
+    <package name="sudo"/>
+    <package name="calamares"/>
+    <package name="grub2-x86_64-efi"/>
+    <package name="dracut-kiwi-live"/>
+  </packages>
+</image>
