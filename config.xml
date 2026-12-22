@@ -10,6 +10,7 @@
     <type image="iso" primary="true" flags="overlay" hybridpersistent="true" firmware="uefi"/>
     <version>1.0.0</version>
     <packagemanager>zypper</packagemanager>
+    <rpm-check-signatures>false</rpm-check-signatures>
     <locale>en_US</locale>
     <keytable>us</keytable>
     <timezone>UTC</timezone>
@@ -19,13 +20,15 @@
     <user name="live" password="live" pwdformat="plain" home="/home/live" shell="/bin/bash" groups="wheel,video,audio"/>
   </users>
 
-  <repository type="rpm-md" alias="oss">
+  <repository type="rpm-md" alias="oss" repository_gpgcheck="false" package_gpgcheck="false">
     <source path="obs://openSUSE:Tumbleweed/standard"/>
   </repository>
 
   <packages type="bootstrap">
     <package name="filesystem"/>
     <package name="glibc-locale-base"/>
+    <package name="ca-certificates"/>
+    <package name="ca-certificates-mozilla"/>
     <package name="zypper"/>
     <package name="openSUSE-release"/>
   </packages>
