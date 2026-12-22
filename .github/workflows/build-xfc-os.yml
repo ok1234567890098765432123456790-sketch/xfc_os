@@ -1,0 +1,45 @@
+name: Build xfc os ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    container:
+      image: registry.opensuse.org/opensuse/tumbleweed:latest
+      options: --privileged
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install kiwi-ng
+        run: |
+          chmod +x config.sh
+          zypper --non-interactive refresh
+          zypper --non-interactive install python3-kiwi xorriso squashfs
+
+      - name: Build xfc os ISO
+        run: |
+          kiwi-ng --type iso system build --description . --target-dir out
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xfc-os-iso
+          path: out/*.iso
+          retention-days: 14
+
+      - name: Publish Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: xfc os 1.0.${{ github.run_number }}
+          files: out/*.iso
