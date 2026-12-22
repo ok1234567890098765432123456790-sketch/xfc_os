@@ -49,6 +49,9 @@
     <package name="xf86-video-vesa"/>
     <package name="openbox"/>
     <package name="feh"/>
+    <package name="fontconfig"/>
+    <package name="dejavu-fonts"/>
+    <package name="liberation-fonts"/>
     <package name="python3"/>
     <package name="python3-gobject"/>
     <package name="gtk3"/>
